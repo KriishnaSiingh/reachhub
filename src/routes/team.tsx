@@ -1,16 +1,18 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Github, Linkedin, ArrowRight } from "lucide-react";
+import { ArrowRight, Code2, Shield, Clock, Lightbulb } from "lucide-react";
 import { Section, SectionHeader, Eyebrow } from "@/components/Section";
-import { ProfileCard } from "@/components/ui/profile-card";
-import { team } from "@/data/team";
 
 export const Route = createFileRoute("/team")({
   head: () => ({
     meta: [
-      { title: "Team — Megatron Group" },
-      { name: "description", content: "Meet the senior engineers and designers behind Megatron Group. Every project gets a dedicated lead — we don't have a junior tier." },
-      { property: "og:title", content: "Team — Megatron Group" },
-      { property: "og:description", content: "Senior engineers, no handoffs." },
+      { title: "How We Work — Reach Hub" },
+      {
+        name: "description",
+        content:
+          "Reach Hub is built on senior engineering, transparency, and craft. Learn how we work and what drives our team.",
+      },
+      { property: "og:title", content: "How We Work — Reach Hub" },
+      { property: "og:description", content: "Senior engineering, weekly demos, and a culture of craft." },
       { property: "og:url", content: "/team" },
     ],
     links: [{ rel: "canonical", href: "/team" }],
@@ -19,85 +21,197 @@ export const Route = createFileRoute("/team")({
 });
 
 const values = [
-  { title: "Senior by default", copy: "Every project gets a senior lead. We don't farm work to juniors and we don't subcontract." },
-  { title: "Weekly demos", copy: "Friday demos with named stakeholders. It kills scope drift before it compounds." },
-  { title: "Code review culture", copy: "Two-reviewer minimum on shipping code. Architecture decisions are documented." },
-  { title: "We say no", copy: "If the brief is wrong, we'll tell you. The point is the outcome, not the contract." },
+  {
+    icon: Code2,
+    title: "Senior by default",
+    copy: "Every project gets a senior lead. We don't farm work to juniors and we don't subcontract.",
+  },
+  {
+    icon: Clock,
+    title: "Weekly demos",
+    copy: "Friday demos with named stakeholders. It kills scope drift before it compounds.",
+  },
+  {
+    icon: Shield,
+    title: "Code review culture",
+    copy: "Two-reviewer minimum on shipping code. Architecture decisions are documented.",
+  },
+  {
+    icon: Lightbulb,
+    title: "We say no",
+    copy: "If the brief is wrong, we'll tell you. The point is the outcome, not the contract.",
+  },
+];
+
+const principles = [
+  {
+    number: "01",
+    title: "Craft over speed",
+    body: "We'd rather take an extra week and ship something that lasts five years. Shortcuts cost twice as much to fix.",
+  },
+  {
+    number: "02",
+    title: "Direct communication",
+    body: "No account managers, no layers. You talk directly to the engineers building your product.",
+  },
+  {
+    number: "03",
+    title: "Ownership mentality",
+    body: "We treat your product like it's ours. Every edge case, every performance bottleneck — we care.",
+  },
+  {
+    number: "04",
+    title: "Radical transparency",
+    body: "Weekly written updates, blockers surfaced immediately, costs never hidden. No surprises.",
+  },
 ];
 
 function TeamPage() {
   return (
-    <>
+    <div className="bg-background">
+      {/* Hero */}
       <section className="relative overflow-hidden border-b border-border">
         <div className="absolute inset-0 bg-radial-glow opacity-80" aria-hidden />
-        <div className="relative mx-auto max-w-7xl px-5 pt-20 pb-16 lg:px-8 lg:pt-32 lg:pb-20">
-          <Eyebrow>Team · {team.length} engineers and designers</Eyebrow>
-          <h1 className="mt-6 max-w-3xl font-display text-5xl font-semibold tracking-tight md:text-6xl">
-            Senior engineers, <span className="text-gradient-mint">no handoffs.</span>
+        {/* Decorative grid */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 [background-image:linear-gradient(to_right,hsl(var(--border)/0.4)_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border)/0.4)_1px,transparent_1px)] [background-size:60px_60px] opacity-30"
+        />
+        <div className="relative mx-auto max-w-7xl px-5 pt-24 pb-20 lg:px-8 lg:pt-36 lg:pb-32">
+          <Eyebrow>How we work</Eyebrow>
+          <h1 className="mt-6 max-w-4xl font-display text-5xl font-semibold tracking-tight md:text-7xl leading-[0.9]">
+            Built on{" "}
+            <span className="text-gradient-mint">craft,</span>
+            <br />
+            driven by{" "}
+            <span className="text-gradient-mint">outcomes.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-lg text-muted-foreground">
-            We're a small, deliberately senior team. The same people who scope the project write the code, run it, and stand behind it after launch.
+          <p className="mt-8 max-w-2xl text-lg text-muted-foreground leading-relaxed">
+            Reach Hub is a tight-knit engineering studio. We don't believe in big teams and bloated
+            processes — we believe in senior engineers, direct ownership, and software that holds up
+            years after launch.
           </p>
         </div>
       </section>
 
+      {/* Values */}
       <Section>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-          {[
-            { name: "Krishna Singh", title: "Lead Full-Stack Engineer & Architect", avatar: "https://images.unsplash.com/photo-1599566150163-29194dcaad36?q=80&w=200&auto=format&fit=crop", bg: "https://images.unsplash.com/photo-1550439062-609e1531270e?q=80&w=500&auto=format&fit=crop" },
-            { name: "Akash Yadav", title: "Senior Android Developer", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=200&auto=format&fit=crop", bg: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=500&auto=format&fit=crop" },
-            { name: "Vikas Chaurasiya", title: "Backend Systems Engineer", avatar: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=200&auto=format&fit=crop", bg: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=500&auto=format&fit=crop" },
-            { name: "Ashutosh Kumar", title: "Frontend Lead Developer", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?q=80&w=200&auto=format&fit=crop", bg: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=500&auto=format&fit=crop" },
-            { name: "Harshit Mittal", title: "Product Designer & UI/UX", avatar: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?q=80&w=200&auto=format&fit=crop", bg: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?q=80&w=500&auto=format&fit=crop" },
-            { name: "Harshit Tiwari", title: "Cloud Infrastructure Expert", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=200&auto=format&fit=crop", bg: "https://images.unsplash.com/photo-1534972195531-d756b9bfa9f2?q=80&w=500&auto=format&fit=crop" },
-            { name: "Utkarsh Pandey", title: "Data Engineer & Analytics", avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?q=80&w=200&auto=format&fit=crop", bg: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=500&auto=format&fit=crop" },
-            { name: "Aryan Chaurasiya", title: "Full-Stack Developer", avatar: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?q=80&w=200&auto=format&fit=crop", bg: "https://images.unsplash.com/photo-1510915228340-29c85a43dcfe?q=80&w=500&auto=format&fit=crop" },
-            { name: "Mohd. Atif", title: "Mobile App Developer", avatar: "https://images.unsplash.com/photo-1501196354995-cbb51c65aaea?q=80&w=200&auto=format&fit=crop", bg: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=500&auto=format&fit=crop" }
-          ].map((m, i) => (
-            <ProfileCard
-              key={i}
-              name={m.name}
-              title={m.title}
-              avatarUrl={m.avatar}
-              backgroundUrl={m.bg}
-              likes={Math.floor(Math.random() * 50000) + 10000}
-              posts={Math.floor(Math.random() * 500) + 50}
-              views={Math.floor(Math.random() * 500000) + 100000}
-              instagramUrl="#"
-              twitterUrl="#"
-              threadsUrl="#"
-            />
-          ))}
+        <SectionHeader
+          eyebrow="Our values"
+          title={
+            <>
+              What we stand for in{" "}
+              <span className="text-gradient-mint">every engagement.</span>
+            </>
+          }
+        />
+        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {values.map((v) => {
+            const Icon = v.icon;
+            return (
+              <div
+                key={v.title}
+                className="group relative rounded-3xl border border-border bg-surface p-8 overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-[0_0_30px_-5px_hsl(var(--primary)/0.2)]"
+              >
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="relative">
+                  <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h3 className="font-display text-lg font-semibold">{v.title}</h3>
+                  <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{v.copy}</p>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </Section>
 
+      {/* Principles */}
       <Section>
-        <SectionHeader eyebrow="How we work" title={<>Values that <span className="text-gradient-mint">show up in code.</span></>} />
-        <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          {values.map((v) => (
-            <div key={v.title} className="rounded-2xl border border-border bg-surface p-6">
-              <h3 className="font-display text-lg font-semibold">{v.title}</h3>
-              <p className="mt-2 text-sm text-muted-foreground">{v.copy}</p>
+        <SectionHeader
+          eyebrow="Our principles"
+          title={
+            <>
+              How we actually{" "}
+              <span className="text-gradient-mint">build things.</span>
+            </>
+          }
+        />
+        <div className="mt-14 grid gap-px bg-border sm:grid-cols-2 rounded-3xl overflow-hidden border border-border">
+          {principles.map((p) => (
+            <div
+              key={p.number}
+              className="group bg-surface p-8 md:p-10 transition-colors duration-300 hover:bg-primary/5"
+            >
+              <div className="font-mono text-4xl font-bold text-primary/20 group-hover:text-primary/40 transition-colors duration-300">
+                {p.number}
+              </div>
+              <h3 className="mt-4 font-display text-xl font-semibold">{p.title}</h3>
+              <p className="mt-3 text-muted-foreground leading-relaxed">{p.body}</p>
             </div>
           ))}
         </div>
       </Section>
 
+      {/* Process */}
+      <Section>
+        <SectionHeader eyebrow="Our process" title="How a project flows from brief to launch." />
+        <ol className="mt-14 relative space-y-12 border-l-2 border-primary/40 pl-8 md:pl-14">
+          {[
+            {
+              step: "Discovery",
+              body: "We spend the first week understanding your users, your tech constraints, and your definition of done. No code yet — just clarity.",
+            },
+            {
+              step: "Architecture & Design",
+              body: "We propose a stack, draw system diagrams, and align on the component library and API contracts before any feature work begins.",
+            },
+            {
+              step: "Weekly delivery cycles",
+              body: "Each Friday you see working software — not slides, not wireframes. Real code, real data, deployed to a staging environment.",
+            },
+            {
+              step: "Handover & Support",
+              body: "Thorough documentation, recorded walkthroughs, and a 30-day support window after launch. Your team inherits code they can own.",
+            },
+          ].map((item, i) => (
+            <li key={item.step} className="relative">
+              <span className="absolute -left-[42px] md:-left-[58px] inline-flex h-6 w-6 items-center justify-center rounded-full border-2 border-primary bg-background">
+                <span className="h-2 w-2 rounded-full bg-primary" />
+              </span>
+              <div className="font-mono text-xs uppercase tracking-wider text-primary">
+                Step {String(i + 1).padStart(2, "0")}
+              </div>
+              <div className="mt-1 font-display text-2xl font-semibold">{item.step}</div>
+              <p className="mt-2 max-w-2xl text-muted-foreground">{item.body}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      {/* CTA */}
       <Section>
         <div className="relative overflow-hidden rounded-3xl border border-primary/30 bg-surface p-10 md:p-14 text-center">
           <div className="absolute inset-0 bg-radial-glow opacity-60" aria-hidden />
           <div className="relative">
-            <Eyebrow>Join us</Eyebrow>
-            <h2 className="mt-4 font-display text-3xl font-semibold md:text-4xl">We're always reading resumes.</h2>
+            <Eyebrow>Work with us</Eyebrow>
+            <h2 className="mt-4 font-display text-3xl font-semibold md:text-4xl">
+              Ready to build something great?
+            </h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-              Senior engineers and designers who want to ship serious work — get in touch.
+              Tell us about your project. We'll come back within a working day with a plan and a
+              realistic price.
             </p>
-            <Link to="/careers" className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-mint px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow">
-              See careers <ArrowRight className="h-4 w-4" />
+            <Link
+              to="/contact"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-mint px-6 py-3 text-sm font-semibold text-primary-foreground shadow-glow"
+            >
+              Start a project <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
       </Section>
-    </>
+    </div>
   );
 }

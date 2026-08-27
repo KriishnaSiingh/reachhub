@@ -98,10 +98,7 @@ export function DropdownNavigation({ navItems }: Props) {
                                 const Icon = item.icon;
                                 return (
                                   <li key={item.label}>
-                                    <a
-                                      href="#"
-                                      className="flex items-start space-x-3 group"
-                                    >
+                                    <a href="#" className="flex items-start space-x-3 group">
                                       <div className="border border-border text-foreground rounded-md flex items-center justify-center size-9 shrink-0 group-hover:bg-accent group-hover:text-accent-foreground transition-colors duration-300">
                                         <Icon className="h-5 w-5 flex-none" />
                                       </div>

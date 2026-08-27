@@ -1,14 +1,7 @@
-"use client"
+"use client";
 
-import {
-  forwardRef,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type MouseEvent,
-} from "react"
-import clsx from "clsx"
+import { forwardRef, useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import clsx from "clsx";
 import {
   AnimatePresence,
   motion,
@@ -17,64 +10,65 @@ import {
   type MotionStyle,
   type MotionValue,
   type Variants,
-} from "motion/react"
-import Balancer from "react-wrap-balancer"
+} from "motion/react";
+import Balancer from "react-wrap-balancer";
 
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 type WrapperStyle = MotionStyle & {
-  "--x": MotionValue<string>
-  "--y": MotionValue<string>
-}
+  "--x": MotionValue<string>;
+  "--y": MotionValue<string>;
+};
 
 interface CardProps {
-  title?: string
-  description?: string
-  bgClass?: string
+  title?: string;
+  description?: string;
+  bgClass?: string;
 }
 
 interface ImageSet {
-  step1light1: string
-  step1light2: string
-  step2light1: string
-  step2light2: string
-  step3light: string
-  alt: string
+  step1light1: string;
+  step1light2: string;
+  step2light1: string;
+  step2light2: string;
+  step3light: string;
+  alt: string;
 }
 
 export interface FeatureCarouselProps extends CardProps {
-  step1img1Class?: string
-  step1img2Class?: string
-  step2img1Class?: string
-  step2img2Class?: string
-  step3imgClass?: string
-  image: ImageSet
+  step1img1Class?: string;
+  step1img2Class?: string;
+  step2img1Class?: string;
+  step2img2Class?: string;
+  step3imgClass?: string;
+  image: ImageSet;
 }
 
 interface StepImageProps {
-  src: string
-  alt: string
-  className?: string
-  style?: React.CSSProperties
-  width?: number
-  height?: number
+  src: string;
+  alt: string;
+  className?: string;
+  style?: React.CSSProperties;
+  width?: number;
+  height?: number;
 }
 
 interface Step {
-  id: string
-  name: string
-  title: string
-  description: string
+  id: string;
+  name: string;
+  title: string;
+  description: string;
 }
 
-const TOTAL_STEPS = 3
+const TOTAL_STEPS = 3;
 
 const steps: readonly Step[] = [
   {
     id: "1",
     name: "01 — BRIEF",
     title: "Scope & Plan",
-    description: "Tell us about the project — we'll come back inside a working day with a plan and a price.",
+    description:
+      "Tell us about the project — we'll come back inside a working day with a plan and a price.",
   },
   {
     id: "2",
@@ -88,7 +82,7 @@ const steps: readonly Step[] = [
     title: "Ship Quality",
     description: "Two-reviewer minimum on shipping code. Full documentation. Successful launch.",
   },
-] as const
+] as const;
 
 const ANIMATION_PRESETS = {
   fadeInScale: {
@@ -124,71 +118,66 @@ const ANIMATION_PRESETS = {
       mass: 0.5,
     },
   },
-} as const
+} as const;
 
-type AnimationPreset = keyof typeof ANIMATION_PRESETS
+type AnimationPreset = keyof typeof ANIMATION_PRESETS;
 
 interface AnimatedStepImageProps extends StepImageProps {
-  preset?: AnimationPreset
-  delay?: number
-  onAnimationComplete?: () => void
+  preset?: AnimationPreset;
+  delay?: number;
+  onAnimationComplete?: () => void;
 }
 
-function useNumberCycler(
-  totalSteps: number = TOTAL_STEPS,
-  interval: number = 4000
-) {
-  const [currentNumber, setCurrentNumber] = useState(0)
-  const timerRef = useRef<NodeJS.Timeout>()
+function useNumberCycler(totalSteps: number = TOTAL_STEPS, interval: number = 4000) {
+  const [currentNumber, setCurrentNumber] = useState(0);
+  const timerRef = useRef<NodeJS.Timeout>();
 
   const setupTimer = useCallback(() => {
     if (timerRef.current) {
-      clearTimeout(timerRef.current)
+      clearTimeout(timerRef.current);
     }
     timerRef.current = setTimeout(() => {
-      setCurrentNumber((prev) => (prev + 1) % totalSteps)
-      setupTimer()
-    }, interval)
-  }, [interval, totalSteps])
+      setCurrentNumber((prev) => (prev + 1) % totalSteps);
+      setupTimer();
+    }, interval);
+  }, [interval, totalSteps]);
 
   const increment = useCallback(() => {
-    setCurrentNumber((prev) => (prev + 1) % totalSteps)
-    setupTimer()
-  }, [totalSteps, setupTimer])
+    setCurrentNumber((prev) => (prev + 1) % totalSteps);
+    setupTimer();
+  }, [totalSteps, setupTimer]);
 
   useEffect(() => {
-    setupTimer()
+    setupTimer();
     return () => {
       if (timerRef.current) {
-        clearTimeout(timerRef.current)
+        clearTimeout(timerRef.current);
       }
-    }
-  }, [setupTimer])
+    };
+  }, [setupTimer]);
 
   return {
     currentNumber,
     increment,
-  }
+  };
 }
 
 function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false)
+  const [isMobile, setIsMobile] = useState(false);
   useEffect(() => {
-    const userAgent = navigator.userAgent
-    const isSmall = window.matchMedia("(max-width: 768px)").matches
+    const userAgent = navigator.userAgent;
+    const isSmall = window.matchMedia("(max-width: 768px)").matches;
     const isMobileUserAgent = Boolean(
-      /Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.exec(
-        userAgent
-      )
-    )
-    const isDev = process.env.NODE_ENV !== "production"
+      /Android|BlackBerry|iPhone|iPad|iPod|Opera Mini|IEMobile|WPDesktop/i.exec(userAgent),
+    );
+    const isDev = process.env.NODE_ENV !== "production";
     if (isDev) {
-      setIsMobile(isSmall || isMobileUserAgent)
+      setIsMobile(isSmall || isMobileUserAgent);
     } else {
-      setIsMobile(isSmall && isMobileUserAgent)
+      setIsMobile(isSmall && isMobileUserAgent);
     }
-  }, [])
-  return isMobile
+  }, []);
+  return isMobile;
 }
 
 function IconCheck({ className, ...props }: React.ComponentProps<"svg">) {
@@ -202,7 +191,7 @@ function IconCheck({ className, ...props }: React.ComponentProps<"svg">) {
     >
       <path d="m229.66 77.66-128 128a8 8 0 0 1-11.32 0l-56-56a8 8 0 0 1 11.32-11.32L96 188.69 218.34 66.34a8 8 0 0 1 11.32 11.32Z" />
     </svg>
-  )
+  );
 }
 
 const stepVariants: Variants = {
@@ -214,16 +203,10 @@ const stepVariants: Variants = {
     scale: 1,
     opacity: 1,
   },
-}
+};
 
-const StepImage = forwardRef<
-  HTMLImageElement,
-  StepImageProps & { [key: string]: any }
->(
-  (
-    { src, alt, className, style, width, height, ...props },
-    ref
-  ) => {
+const StepImage = forwardRef<HTMLImageElement, StepImageProps & { [key: string]: any }>(
+  ({ src, alt, className, style, width, height, ...props }, ref) => {
     return (
       <img
         ref={ref}
@@ -238,12 +221,12 @@ const StepImage = forwardRef<
         }}
         {...props}
       />
-    )
-  }
-)
-StepImage.displayName = "StepImage"
+    );
+  },
+);
+StepImage.displayName = "StepImage";
 
-const MotionStepImage = motion(StepImage as any)
+const MotionStepImage = motion(StepImage as any);
 
 const AnimatedStepImage = ({
   preset = "fadeInScale",
@@ -251,7 +234,7 @@ const AnimatedStepImage = ({
   onAnimationComplete,
   ...props
 }: AnimatedStepImageProps) => {
-  const presetConfig = ANIMATION_PRESETS[preset]
+  const presetConfig = ANIMATION_PRESETS[preset];
   return (
     <MotionStepImage
       {...props}
@@ -262,32 +245,32 @@ const AnimatedStepImage = ({
       }}
       onAnimationComplete={onAnimationComplete}
     />
-  )
-}
+  );
+};
 
 function FeatureCard({
   bgClass,
   children,
   step,
 }: CardProps & {
-  children: React.ReactNode
-  step: number
+  children: React.ReactNode;
+  step: number;
 }) {
-  const [mounted, setMounted] = useState(false)
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const isMobile = useIsMobile()
+  const [mounted, setMounted] = useState(false);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const isMobile = useIsMobile();
 
   function handleMouseMove({ currentTarget, clientX, clientY }: MouseEvent) {
-    if (isMobile) return
-    const { left, top } = currentTarget.getBoundingClientRect()
-    mouseX.set(clientX - left)
-    mouseY.set(clientY - top)
+    if (isMobile) return;
+    const { left, top } = currentTarget.getBoundingClientRect();
+    mouseX.set(clientX - left);
+    mouseY.set(clientY - top);
   }
 
   useEffect(() => {
-    setMounted(true)
-  }, [])
+    setMounted(true);
+  }, []);
 
   return (
     <motion.div
@@ -304,7 +287,7 @@ function FeatureCard({
         className={clsx(
           "group relative w-full overflow-hidden rounded-3xl border border-black/10 bg-gradient-to-b from-neutral-900/90 to-stone-800 transition duration-300 dark:from-neutral-950/90 dark:to-neutral-800/90",
           "md:hover:border-transparent",
-          bgClass
+          bgClass,
         )}
       >
         <div className="m-10 min-h-[450px] w-full">
@@ -351,7 +334,7 @@ function FeatureCard({
         </div>
       </div>
     </motion.div>
-  )
+  );
 }
 
 function Steps({
@@ -359,9 +342,9 @@ function Steps({
   current,
   onChange,
 }: {
-  steps: readonly Step[]
-  current: number
-  onChange: (index: number) => void
+  steps: readonly Step[];
+  current: number;
+  onChange: (index: number) => void;
 }) {
   return (
     <nav aria-label="Progress" className="flex justify-center px-4 pt-4 relative z-50">
@@ -370,9 +353,9 @@ function Steps({
         role="list"
       >
         {stepData.map((step, stepIdx) => {
-          const isCompleted = current > stepIdx
-          const isCurrent = current === stepIdx
-          const isFuture = !isCompleted && !isCurrent
+          const isCompleted = current > stepIdx;
+          const isCurrent = current === stepIdx;
+          const isFuture = !isCompleted && !isCurrent;
 
           return (
             <motion.li
@@ -383,13 +366,13 @@ function Steps({
               transition={{ duration: 0.3 }}
               className={cn(
                 "relative z-50 rounded-full px-3 py-1.5 transition-all duration-300 ease-in-out md:flex",
-                isCompleted ? "bg-neutral-500/30" : "bg-neutral-500/20 backdrop-blur-sm"
+                isCompleted ? "bg-neutral-500/30" : "bg-neutral-500/20 backdrop-blur-sm",
               )}
             >
               <div
                 className={cn(
                   "group flex w-full cursor-pointer items-center focus:outline-none focus-visible:ring-2",
-                  (isFuture || isCurrent) && "pointer-events-none"
+                  (isFuture || isCurrent) && "pointer-events-none",
                 )}
                 onClick={() => onChange(stepIdx)}
               >
@@ -401,11 +384,9 @@ function Steps({
                     }}
                     className={cn(
                       "flex h-4 w-4 shrink-0 items-center justify-center rounded-full duration-300",
-                      isCompleted &&
-                        "bg-[#04aeec] text-white",
-                      isCurrent &&
-                        "bg-[#04aeec]/80 text-white",
-                      isFuture && "bg-neutral-500/40"
+                      isCompleted && "bg-[#04aeec] text-white",
+                      isCurrent && "bg-[#04aeec]/80 text-white",
+                      isFuture && "bg-neutral-500/40",
                     )}
                   >
                     {isCompleted ? (
@@ -425,7 +406,7 @@ function Steps({
                         className={cn(
                           "text-xs",
                           !isCurrent && "text-white/60",
-                          isCurrent && "text-white"
+                          isCurrent && "text-white",
                         )}
                       >
                         {stepIdx + 1}
@@ -439,7 +420,7 @@ function Steps({
                       "text-sm font-bold duration-300",
                       isCompleted && "text-neutral-400",
                       isCurrent && "text-white",
-                      isFuture && "text-neutral-500"
+                      isFuture && "text-neutral-500",
                     )}
                   >
                     {step.name}
@@ -447,11 +428,11 @@ function Steps({
                 </span>
               </div>
             </motion.li>
-          )
+          );
         })}
       </ol>
     </nav>
-  )
+  );
 }
 
 const defaultClasses = {
@@ -465,7 +446,7 @@ const defaultClasses = {
     "pointer-events-none w-[40%] border border-stone-100/10 dark:border-stone-700 transition-all duration-500 rounded-2xl overflow-hidden",
   step3img:
     "pointer-events-none w-[90%] border border-stone-100/10 dark:border-stone-700 rounded-2xl transition-all duration-500 overflow-hidden",
-} as const
+} as const;
 
 export const FeatureCarousel = ({
   image,
@@ -476,18 +457,18 @@ export const FeatureCarousel = ({
   step3imgClass = defaultClasses.step3img,
   ...props
 }: FeatureCarouselProps) => {
-  const { currentNumber: step, increment } = useNumberCycler()
-  const [isAnimating, setIsAnimating] = useState(false)
+  const { currentNumber: step, increment } = useNumberCycler();
+  const [isAnimating, setIsAnimating] = useState(false);
 
   const handleIncrement = () => {
-    if (isAnimating) return
-    setIsAnimating(true)
-    increment()
-  }
+    if (isAnimating) return;
+    setIsAnimating(true);
+    increment();
+  };
 
   const handleAnimationComplete = () => {
-    setIsAnimating(false)
-  }
+    setIsAnimating(false);
+  };
 
   const renderStepContent = () => {
     const content = () => {
@@ -512,7 +493,7 @@ export const FeatureCarousel = ({
                 delay={0.1}
               />
             </motion.div>
-          )
+          );
         case 1:
           return (
             <motion.div
@@ -533,7 +514,7 @@ export const FeatureCarousel = ({
                 delay={0.1}
               />
             </motion.div>
-          )
+          );
         case 2:
           return (
             <AnimatedStepImage
@@ -543,11 +524,11 @@ export const FeatureCarousel = ({
               preset="fadeInScale"
               onAnimationComplete={handleAnimationComplete}
             />
-          )
+          );
         default:
-          return null
+          return null;
       }
-    }
+    };
 
     return (
       <AnimatePresence mode="wait">
@@ -559,8 +540,8 @@ export const FeatureCarousel = ({
           {content()}
         </motion.div>
       </AnimatePresence>
-    )
-  }
+    );
+  };
 
   return (
     <FeatureCard {...props} step={step}>
@@ -582,7 +563,7 @@ export const FeatureCarousel = ({
         whileTap={{ scale: 0.99 }}
       />
     </FeatureCard>
-  )
-}
+  );
+};
 
-FeatureCarousel.displayName = "FeatureCarousel"
+FeatureCarousel.displayName = "FeatureCarousel";

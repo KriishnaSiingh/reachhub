@@ -18,11 +18,14 @@ const curtainVariants: Variants = {
 interface CardCurtainRevealContextValue {
   isMouseIn: boolean;
 }
-const CardCurtainRevealContext = React.createContext<CardCurtainRevealContextValue | undefined>(undefined);
+const CardCurtainRevealContext = React.createContext<CardCurtainRevealContextValue | undefined>(
+  undefined,
+);
 
 function useCardCurtainRevealContext() {
   const context = React.useContext(CardCurtainRevealContext);
-  if (!context) throw new Error("useCardCurtainRevealContext must be used within a CardCurtainReveal");
+  if (!context)
+    throw new Error("useCardCurtainRevealContext must be used within a CardCurtainReveal");
   return context;
 }
 
@@ -42,7 +45,7 @@ const CardCurtainReveal = React.forwardRef<HTMLDivElement, React.HTMLAttributes<
         </div>
       </CardCurtainRevealContext.Provider>
     );
-  }
+  },
 );
 CardCurtainReveal.displayName = "CardCurtainReveal";
 
@@ -58,15 +61,16 @@ const CardCurtainRevealFooter = React.forwardRef<HTMLDivElement, HTMLMotionProps
         {...props}
       />
     );
-  }
+  },
 );
 CardCurtainRevealFooter.displayName = "CardCurtainRevealFooter";
 
-const CardCurtainRevealBody = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement>>(
-  ({ className, ...props }, ref) => (
-    <div ref={ref} className={cn("flex-1 p-6", className)} {...props} />
-  )
-);
+const CardCurtainRevealBody = React.forwardRef<
+  HTMLDivElement,
+  React.HTMLAttributes<HTMLDivElement>
+>(({ className, ...props }, ref) => (
+  <div ref={ref} className={cn("flex-1 p-6", className)} {...props} />
+));
 CardCurtainRevealBody.displayName = "CardCurtainRevealBody";
 
 const CardCurtainRevealTitle = React.forwardRef<HTMLHeadingElement, HTMLMotionProps<"h2">>(
@@ -81,7 +85,7 @@ const CardCurtainRevealTitle = React.forwardRef<HTMLHeadingElement, HTMLMotionPr
         {...props}
       />
     );
-  }
+  },
 );
 CardCurtainRevealTitle.displayName = "CardCurtainRevealTitle";
 
@@ -91,13 +95,16 @@ const CardCurtain = React.forwardRef<HTMLDivElement, HTMLMotionProps<"div">>(
     return (
       <motion.div
         ref={ref}
-        className={cn("pointer-events-none absolute inset-0 size-full mix-blend-difference", className)}
+        className={cn(
+          "pointer-events-none absolute inset-0 size-full mix-blend-difference",
+          className,
+        )}
         variants={curtainVariants}
         animate={isMouseIn ? "visible" : "hidden"}
         {...props}
       />
     );
-  }
+  },
 );
 CardCurtain.displayName = "CardCurtain";
 
@@ -113,7 +120,7 @@ const CardCurtainRevealDescription = React.forwardRef<HTMLDivElement, HTMLMotion
         {...props}
       />
     );
-  }
+  },
 );
 CardCurtainRevealDescription.displayName = "CardCurtainRevealDescription";
 

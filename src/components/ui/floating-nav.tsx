@@ -14,11 +14,11 @@ export type FloatingNavItem = {
 export const FloatingNav = ({ items }: { items: FloatingNavItem[] }) => {
   const routerState = useRouterState();
   const currentPath = routerState.location.pathname;
-  
+
   // Find the active index based on the current route
   const activeIndex = Math.max(
     0,
-    items.findIndex((item) => currentPath.startsWith(item.link))
+    items.findIndex((item) => currentPath.startsWith(item.link)),
   );
 
   const [active, setActive] = useState(activeIndex);
@@ -64,7 +64,9 @@ export const FloatingNav = ({ items }: { items: FloatingNavItem[] }) => {
           <Link
             key={item.id}
             to={item.link as any}
-            ref={(el) => { btnRefs.current[index] = el; }}
+            ref={(el) => {
+              btnRefs.current[index] = el;
+            }}
             onClick={() => setActive(index)}
             className="relative flex flex-col items-center justify-center flex-1 px-1 py-1.5 text-xs font-medium text-muted-foreground z-10"
             activeProps={{ className: "text-primary" }}

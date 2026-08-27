@@ -1,4 +1,4 @@
-"use client"; 
+"use client";
 
 import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
@@ -57,9 +57,7 @@ const Tab = ({
       <Link
         to={link as any}
         className={`block px-3 py-1.5 text-sm font-semibold uppercase transition-colors md:px-5 md:py-2 ${
-          darkMode
-            ? "text-white/90 hover:text-white"
-            : "text-foreground hover:text-primary"
+          darkMode ? "text-white/90 hover:text-white" : "text-foreground hover:text-primary"
         }`}
       >
         {children}

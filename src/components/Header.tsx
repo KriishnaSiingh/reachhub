@@ -1,6 +1,6 @@
 import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Briefcase, FolderHeart, Users, Newspaper, Info, Mail } from "lucide-react";
+import { Briefcase, FolderHeart, Newspaper, Info, Mail } from "lucide-react";
 import { SITE } from "@/lib/site";
 import { NavHeader } from "@/components/ui/nav-header";
 import { MobileMenu } from "@/components/ui/mobile-menu";
@@ -10,19 +10,47 @@ import { Button } from "@/components/ui/button";
 const nav = [
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Portfolio" },
-  { to: "/team", label: "Team" },
   { to: "/blog", label: "Blog" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
 ] as const;
 
 const mobileNavItems = [
-  { id: 0, icon: <Briefcase size={18} />, label: "Services", link: "/services", description: "What we build for you" },
-  { id: 1, icon: <FolderHeart size={18} />, label: "Portfolio", link: "/portfolio", description: "Our past work & case studies" },
-  { id: 2, icon: <Users size={18} />, label: "Team", link: "/team", description: "The people behind the code" },
-  { id: 3, icon: <Newspaper size={18} />, label: "Blog", link: "/blog", description: "Insights & updates" },
-  { id: 4, icon: <Info size={18} />, label: "About", link: "/about", description: "Our story & mission" },
-  { id: 5, icon: <Mail size={18} />, label: "Contact", link: "/contact", description: "Get in touch with us" },
+  {
+    id: 0,
+    icon: <Briefcase size={18} />,
+    label: "Services",
+    link: "/services",
+    description: "What we build for you",
+  },
+  {
+    id: 1,
+    icon: <FolderHeart size={18} />,
+    label: "Portfolio",
+    link: "/portfolio",
+    description: "Our past work & case studies",
+  },
+  {
+    id: 2,
+    icon: <Newspaper size={18} />,
+    label: "Blog",
+    link: "/blog",
+    description: "Insights & updates",
+  },
+  {
+    id: 3,
+    icon: <Info size={18} />,
+    label: "About",
+    link: "/about",
+    description: "Our story & mission",
+  },
+  {
+    id: 4,
+    icon: <Mail size={18} />,
+    label: "Contact",
+    link: "/contact",
+    description: "Get in touch with us",
+  },
 ];
 
 export function Header() {
@@ -45,14 +73,27 @@ export function Header() {
       <nav
         className={cn(
           "mx-auto max-w-7xl px-5 transition-all duration-300 pointer-events-auto",
-          isScrolled && "bg-slate-50/70 max-w-5xl rounded-full border border-white/50 backdrop-blur-2xl shadow-[0_8px_30px_rgb(4,174,236,0.12)] lg:px-6 mt-2"
+          isScrolled &&
+            "bg-slate-50/70 max-w-5xl rounded-full border border-white/50 backdrop-blur-2xl shadow-[0_8px_30px_rgb(4,174,236,0.12)] lg:px-6 mt-2",
         )}
       >
-        <div className={cn("relative flex flex-wrap items-center justify-between gap-6 transition-all duration-300 lg:gap-0", isScrolled ? "py-2" : "py-4")}>
+        <div
+          className={cn(
+            "relative flex flex-wrap items-center justify-between gap-6 transition-all duration-300 lg:gap-0",
+            isScrolled ? "py-2" : "py-4",
+          )}
+        >
           <div className="flex w-full justify-between items-center lg:w-auto">
             {/* Logo */}
             <Link to="/" className="group flex items-center">
-              <img src="/logo.png" alt={SITE.name} className={cn("w-auto object-contain transition-all duration-300", isScrolled ? "h-12 md:h-14" : "h-16 md:h-20")} />
+              <img
+                src="/logo.png"
+                alt={SITE.name}
+                className={cn(
+                  "w-auto object-contain transition-all duration-300",
+                  isScrolled ? "h-12 md:h-14" : "h-16 md:h-20",
+                )}
+              />
             </Link>
 
             {/* Mobile Dropdown Menu */}

@@ -24,8 +24,18 @@ export function HoverDetailCard({
   subtitle = "Live",
   images = [],
   url,
-  primaryButton = { text: "View Live", color: "bg-white/90", hoverColor: "hover:bg-white", textColor: "text-gray-900" },
-  secondaryButton = { text: "Details", color: "bg-[#04aeec]", hoverColor: "hover:bg-[#0390c4]", textColor: "text-white" },
+  primaryButton = {
+    text: "View Live",
+    color: "bg-white/90",
+    hoverColor: "hover:bg-white",
+    textColor: "text-gray-900",
+  },
+  secondaryButton = {
+    text: "Details",
+    color: "bg-[#04aeec]",
+    hoverColor: "hover:bg-[#0390c4]",
+    textColor: "text-white",
+  },
   pills = {
     left: { text: "Web", color: "bg-blue-100", textColor: "text-blue-800" },
     sparkle: { show: true, color: "bg-purple-100 text-purple-800" },
@@ -39,19 +49,40 @@ export function HoverDetailCard({
 
   const containerVariants = {
     hidden: { opacity: 0, y: 20, scale: 0.95 },
-    visible: { opacity: 1, y: 0, scale: 1, transition: { type: "spring", stiffness: 300, damping: 30, staggerChildren: 0.08 } },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: { type: "spring", stiffness: 300, damping: 30, staggerChildren: 0.08 },
+    },
   };
   const contentVariants = {
     hidden: { opacity: 0, x: -25, scale: 0.95, filter: "blur(4px)" },
-    visible: { opacity: 1, x: 0, scale: 1, filter: "blur(0px)", transition: { type: "spring", stiffness: 400, damping: 28 } },
+    visible: {
+      opacity: 1,
+      x: 0,
+      scale: 1,
+      filter: "blur(0px)",
+      transition: { type: "spring", stiffness: 400, damping: 28 },
+    },
   };
   const imageVariants = {
     hidden: { opacity: 0, scale: 0.8, y: 10 },
-    visible: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 400, damping: 25 } },
+    visible: {
+      opacity: 1,
+      scale: 1,
+      y: 0,
+      transition: { type: "spring", stiffness: 400, damping: 25 },
+    },
   };
   const pillVariants = {
     hidden: { opacity: 0, x: -20, scale: 0.9 },
-    visible: { opacity: 1, x: 0, scale: 1, transition: { type: "spring", stiffness: 450, damping: 25 } },
+    visible: {
+      opacity: 1,
+      x: 0,
+      scale: 1,
+      transition: { type: "spring", stiffness: 450, damping: 25 },
+    },
   };
 
   return (
@@ -80,7 +111,11 @@ export function HoverDetailCard({
                 animate={{ scale: isHovered ? 0.85 : 1 }}
                 transition={{ type: "spring", stiffness: 300, damping: 25 }}
               >
-                <img src={src} alt={`${title} ${index + 1}`} className="w-full h-full object-cover" />
+                <img
+                  src={src}
+                  alt={`${title} ${index + 1}`}
+                  className="w-full h-full object-cover"
+                />
               </motion.div>
             ))}
           </div>
@@ -97,7 +132,9 @@ export function HoverDetailCard({
                 <div className="flex gap-3">
                   {url && (
                     <motion.a
-                      href={url} target="_blank" rel="noreferrer"
+                      href={url}
+                      target="_blank"
+                      rel="noreferrer"
                       initial={{ y: -20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       exit={{ y: -20, opacity: 0 }}

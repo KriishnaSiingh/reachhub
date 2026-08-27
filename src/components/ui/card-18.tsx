@@ -1,28 +1,29 @@
-import * as React from 'react';
-import { cva, type VariantProps } from 'class-variance-authority';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
-import { Link } from '@tanstack/react-router';
+import * as React from "react";
+import { cva, type VariantProps } from "class-variance-authority";
+import { motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
-import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/button';
+import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 const cardVariants = cva(
-  'group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface text-card-foreground shadow-sm transition-all duration-300 ease-in-out hover:border-primary/40 hover:shadow-md',
+  "group relative flex flex-col overflow-hidden rounded-2xl border border-border bg-surface text-card-foreground shadow-sm transition-all duration-300 ease-in-out hover:border-primary/40 hover:shadow-md",
   {
     variants: {
       variant: {
-        default: '',
-        featured: 'flex-col md:flex-row',
+        default: "",
+        featured: "flex-col md:flex-row",
       },
     },
     defaultVariants: {
-      variant: 'default',
+      variant: "default",
     },
-  }
+  },
 );
 
-export interface BlogPostCardProps extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
+export interface BlogPostCardProps
+  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
   tag: string;
   date: string;
   title: string;
@@ -34,22 +35,41 @@ export interface BlogPostCardProps extends React.HTMLAttributes<HTMLDivElement>,
 }
 
 const BlogPostCard = React.forwardRef<HTMLDivElement, BlogPostCardProps>(
-  ({ className, variant, tag, date, title, description, imageUrl, href, slug, readMoreText = 'Read the full article', ...props }, ref) => {
-    
+  (
+    {
+      className,
+      variant,
+      tag,
+      date,
+      title,
+      description,
+      imageUrl,
+      href,
+      slug,
+      readMoreText = "Read the full article",
+      ...props
+    },
+    ref,
+  ) => {
     const cardHover = {
       hover: {
         y: -5,
         transition: {
           duration: 0.2,
-          ease: 'easeInOut',
+          ease: "easeInOut",
         },
       },
     };
-    
+
     const content = (
       <>
         {imageUrl && (
-          <div className={cn("relative overflow-hidden w-full", variant === 'featured' ? "md:w-1/2 lg:w-3/5" : "aspect-[16/9]")}>
+          <div
+            className={cn(
+              "relative overflow-hidden w-full",
+              variant === "featured" ? "md:w-1/2 lg:w-3/5" : "aspect-[16/9]",
+            )}
+          >
             <img
               src={imageUrl}
               alt={title}
@@ -70,16 +90,16 @@ const BlogPostCard = React.forwardRef<HTMLDivElement, BlogPostCardProps>(
                 {title}
               </span>
             </h3>
-            
+
             <p className="mt-2 text-sm text-muted-foreground line-clamp-3">{description}</p>
           </div>
 
-          {variant === 'featured' && (
+          {variant === "featured" && (
             <div className="mt-8">
-                <Button variant="default" className="group/button rounded-full px-6">
-                    {readMoreText}
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-1" />
-                </Button>
+              <Button variant="default" className="group/button rounded-full px-6">
+                {readMoreText}
+                <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-1" />
+              </Button>
             </div>
           )}
         </div>
@@ -95,7 +115,12 @@ const BlogPostCard = React.forwardRef<HTMLDivElement, BlogPostCardProps>(
         {...props}
       >
         {slug ? (
-          <Link to="/blog/$slug" params={{ slug }} className="absolute inset-0 z-10" aria-label={`Read more about ${title}`}>
+          <Link
+            to="/blog/$slug"
+            params={{ slug }}
+            className="absolute inset-0 z-10"
+            aria-label={`Read more about ${title}`}
+          >
             <span className="sr-only">Read More</span>
           </Link>
         ) : (
@@ -106,9 +131,9 @@ const BlogPostCard = React.forwardRef<HTMLDivElement, BlogPostCardProps>(
         <div className="relative z-0 flex h-full w-full flex-col md:flex-row">{content}</div>
       </motion.div>
     );
-  }
+  },
 );
 
-BlogPostCard.displayName = 'BlogPostCard';
+BlogPostCard.displayName = "BlogPostCard";
 
 export { BlogPostCard };

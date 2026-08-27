@@ -35,17 +35,17 @@ export function CallToAction({
             {subheading}
           </div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-            {heading.split('?').map((part, i, arr) => 
-               i === 0 && arr.length > 1 ? (
-                 <span key={i}>
-                   {part}? <span className="text-gradient-mint">{arr[1]}</span>
-                 </span>
-               ) : i === 0 ? part : null
+            {heading.split("?").map((part, i, arr) =>
+              i === 0 && arr.length > 1 ? (
+                <span key={i}>
+                  {part}? <span className="text-gradient-mint">{arr[1]}</span>
+                </span>
+              ) : i === 0 ? (
+                part
+              ) : null,
             )}
           </h2>
-          <p className="text-zinc-400 text-lg md:text-xl max-w-xl">
-            {description}
-          </p>
+          <p className="text-zinc-400 text-lg md:text-xl max-w-xl">{description}</p>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 md:justify-end">

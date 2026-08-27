@@ -24,10 +24,24 @@ function svg(a: string, b: string, label: string, accent = "#73ffb8"): string {
 
 export const placeholder = {
   project: (label: string, seed = 0) =>
-    svg(["#0d1b2a", "#142a3d", "#0b2536", "#16213e"][seed % 4], ["#1b4332", "#143d2b", "#0f3b32", "#1a4d3a"][seed % 4], label),
+    svg(
+      ["#0d1b2a", "#142a3d", "#0b2536", "#16213e"][seed % 4],
+      ["#1b4332", "#143d2b", "#0f3b32", "#1a4d3a"][seed % 4],
+      label,
+    ),
   blog: (label: string, seed = 0) =>
-    svg(["#0d1b2a", "#16213e", "#0e2d33"][seed % 3], ["#2dd4a8", "#1b4332", "#1a5c4d"][seed % 3], label, "#73ffb8"),
+    svg(
+      ["#0d1b2a", "#16213e", "#0e2d33"][seed % 3],
+      ["#2dd4a8", "#1b4332", "#1a5c4d"][seed % 3],
+      label,
+      "#73ffb8",
+    ),
   team: (initials: string, seed = 0) =>
-    svg(["#1b4332", "#0d1b2a", "#16213e", "#142a3d", "#0f3b32", "#1a4d3a"][seed % 6], ["#2dd4a8", "#73ffb8", "#4ade80", "#34d399", "#10b981", "#6ee7b7"][seed % 6], initials, "#0d1b2a"),
-  hero: () => svg("#0d1b2a", "#1b4332", "MEGATRON / / /", "#73ffb8"),
+    svg(
+      ["#1b4332", "#0d1b2a", "#16213e", "#142a3d", "#0f3b32", "#1a4d3a"][seed % 6],
+      ["#2dd4a8", "#73ffb8", "#4ade80", "#34d399", "#10b981", "#6ee7b7"][seed % 6],
+      initials,
+      "#0d1b2a",
+    ),
+  hero: () => svg("#0d1b2a", "#1b4332", "REACH HUB / / /", "#73ffb8"),
 };

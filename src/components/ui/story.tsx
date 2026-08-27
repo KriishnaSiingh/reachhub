@@ -1,8 +1,8 @@
-'use client';
-import { cn } from '@/lib/utils';
-import * as React from 'react';
-import { Button, ButtonProps } from '@/components/ui/button';
-import { PauseIcon, PlayIcon, ReplyIcon } from 'lucide-react';
+"use client";
+import { cn } from "@/lib/utils";
+import * as React from "react";
+import { Button, ButtonProps } from "@/components/ui/button";
+import { PauseIcon, PlayIcon, ReplyIcon } from "lucide-react";
 
 interface StoryProps extends React.HTMLAttributes<HTMLDivElement> {
   mediaLength: number;
@@ -19,13 +19,11 @@ interface StoryContextValue {
   setIsPaused: (paused: boolean) => void;
   setIsEnded: (ended: boolean) => void;
 }
-const StoryContext = React.createContext<StoryContextValue | undefined>(
-  undefined,
-);
+const StoryContext = React.createContext<StoryContextValue | undefined>(undefined);
 function useStoryContext() {
   const context = React.useContext(StoryContext);
   if (context === undefined) {
-    throw new Error('useStoryContext must be used within a StoryProvider');
+    throw new Error("useStoryContext must be used within a StoryProvider");
   }
   return context;
 }
@@ -36,9 +34,7 @@ export const Story = React.forwardRef<HTMLDivElement, StoryProps>(
     const [isPaused, setIsPaused] = React.useState(false);
     const [isEnded, setIsEnded] = React.useState(false);
     const progressRef = React.useRef<number>(0);
-    const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(
-      null,
-    );
+    const intervalRef = React.useRef<ReturnType<typeof setInterval> | null>(null);
 
     React.useEffect(() => {
       progressRef.current = 0;
@@ -82,9 +78,7 @@ export const Story = React.forwardRef<HTMLDivElement, StoryProps>(
     }, [isPaused, currentIndex, duration, mediaLength]);
 
     if (mediaLength === 0) {
-      return (
-        <div className="text-center text-secondary">No stories to display</div>
-      );
+      return <div className="text-center text-secondary">No stories to display</div>;
     }
 
     const handleControl = () => {
@@ -111,14 +105,14 @@ export const Story = React.forwardRef<HTMLDivElement, StoryProps>(
           setIsEnded,
         }}
       >
-        <div className={cn('mx-auto', className)} ref={ref} {...props}>
+        <div className={cn("mx-auto", className)} ref={ref} {...props}>
           {children}
         </div>
       </StoryContext.Provider>
     );
   },
 );
-Story.displayName = 'Story';
+Story.displayName = "Story";
 
 export const StoryProgress = React.forwardRef<
   HTMLDivElement,
@@ -127,14 +121,8 @@ export const StoryProgress = React.forwardRef<
     progressActiveClass?: string;
   }
 >(({ className, progressWrapClass, progressActiveClass, ...props }, ref) => {
-  const {
-    mediaLength,
-    currentIndex,
-    progress,
-    setCurrentIndex,
-    setIsEnded,
-    setIsPaused,
-  } = useStoryContext();
+  const { mediaLength, currentIndex, progress, setCurrentIndex, setIsEnded, setIsPaused } =
+    useStoryContext();
 
   const handleProgressClick = (index: number) => {
     setCurrentIndex(index);
@@ -143,7 +131,7 @@ export const StoryProgress = React.forwardRef<
   };
 
   return (
-    <div className={cn('space-x-1 flex', className)} ref={ref} {...props}>
+    <div className={cn("space-x-1 flex", className)} ref={ref} {...props}>
       {Array.from({ length: mediaLength }).map((_, index) => {
         const isActive = index === currentIndex;
         const isCompleted = index < currentIndex;
@@ -152,31 +140,27 @@ export const StoryProgress = React.forwardRef<
           <div
             key={index}
             className={cn(
-              'h-1 flex-1 rounded bg-secondary cursor-pointer transition-colors',
-              'hover:bg-secondary/80',
+              "h-1 flex-1 rounded bg-secondary cursor-pointer transition-colors",
+              "hover:bg-secondary/80",
               progressWrapClass,
             )}
             onClick={() => handleProgressClick(index)}
             role="button"
             tabIndex={0}
             onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
+              if (e.key === "Enter" || e.key === " ") {
                 handleProgressClick(index);
               }
             }}
           >
             <div
               className={cn(
-                'h-full rounded-[inherit] transition-all duration-200',
-                isActive
-                  ? 'bg-primary'
-                  : isCompleted
-                    ? 'bg-primary'
-                    : 'bg-transparent',
+                "h-full rounded-[inherit] transition-all duration-200",
+                isActive ? "bg-primary" : isCompleted ? "bg-primary" : "bg-transparent",
                 progressActiveClass,
               )}
               style={{
-                width: isActive ? `${progress}%` : isCompleted ? '100%' : '0%',
+                width: isActive ? `${progress}%` : isCompleted ? "100%" : "0%",
               }}
             />
           </div>
@@ -185,7 +169,7 @@ export const StoryProgress = React.forwardRef<
     </div>
   );
 });
-StoryProgress.displayName = 'StoryProgress';
+StoryProgress.displayName = "StoryProgress";
 
 export const StorySlide = React.forwardRef<
   HTMLDivElement,
@@ -193,29 +177,21 @@ export const StorySlide = React.forwardRef<
 >(({ index, className, ...props }, ref) => {
   const { currentIndex } = useStoryContext();
   if (index !== currentIndex) return null;
-  return (
-    <div className={cn('animate-in fade-in', className)} ref={ref} {...props} />
-  );
+  return <div className={cn("animate-in fade-in", className)} ref={ref} {...props} />;
 });
-StorySlide.displayName = 'StorySlide';
+StorySlide.displayName = "StorySlide";
 
 export const StoryControls = React.forwardRef<HTMLButtonElement, ButtonProps>(
   ({ className, ...props }, ref) => {
     const { isPaused, isEnded, handleControl } = useStoryContext();
     return (
-      <Button
-        onClick={handleControl}
-        size="icon"
-        {...props}
-        ref={ref}
-        className={className}
-      >
+      <Button onClick={handleControl} size="icon" {...props} ref={ref} className={className}>
         {isPaused ? isEnded ? <ReplyIcon /> : <PlayIcon /> : <PauseIcon />}
       </Button>
     );
   },
 );
-StoryControls.displayName = 'StoryControls';
+StoryControls.displayName = "StoryControls";
 
 export const StoryOverlay: React.FC = () => (
   <div className=" absolute inset-0 ">

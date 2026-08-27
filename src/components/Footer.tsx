@@ -7,7 +7,6 @@ const cols = [
     title: "Company",
     links: [
       { to: "/about", label: "About" },
-      { to: "/team", label: "Team" },
       { to: "/careers", label: "Careers" },
       { to: "/blog", label: "Blog" },
     ],
@@ -38,13 +37,11 @@ export function Footer() {
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Link to="/" className="flex items-center gap-2">
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-gradient-mint font-bold text-primary-foreground shadow-glow">
-                D
-              </span>
-              <span className="font-display text-lg font-semibold">{SITE.name}</span>
+              <img src="/logo.png" alt={SITE.name} className="h-12 w-auto object-contain" />
             </Link>
             <p className="mt-4 max-w-sm text-sm text-muted-foreground">
-              {SITE.tagline}. Building production-grade software for startups and enterprises since 2019.
+              {SITE.tagline}. Building production-grade software for startups and enterprises since
+              2019.
             </p>
             <div className="mt-6 flex items-center gap-2">
               {[
@@ -99,9 +96,15 @@ export function Footer() {
             <span>{SITE.location}</span>
           </div>
           <div className="flex items-center gap-4 font-mono text-xs">
-            <span>© {new Date().getFullYear()} {SITE.name}</span>
-            <Link to="/privacy" className="hover:text-primary">Privacy</Link>
-            <Link to="/terms" className="hover:text-primary">Terms</Link>
+            <span>
+              © {new Date().getFullYear()} {SITE.name}
+            </span>
+            <Link to="/privacy" className="hover:text-primary">
+              Privacy
+            </Link>
+            <Link to="/terms" className="hover:text-primary">
+              Terms
+            </Link>
           </div>
         </div>
       </div>

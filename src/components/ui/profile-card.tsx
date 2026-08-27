@@ -1,19 +1,19 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { Instagram, Twitter } from "lucide-react"
+import { useState, useEffect } from "react";
+import { Instagram, Twitter } from "lucide-react";
 
 interface ProfileCardProps {
-  name?: string
-  title?: string
-  avatarUrl?: string
-  backgroundUrl?: string
-  likes?: number
-  posts?: number
-  views?: number
-  instagramUrl?: string
-  twitterUrl?: string
-  threadsUrl?: string
+  name?: string;
+  title?: string;
+  avatarUrl?: string;
+  backgroundUrl?: string;
+  likes?: number;
+  posts?: number;
+  views?: number;
+  instagramUrl?: string;
+  twitterUrl?: string;
+  threadsUrl?: string;
 }
 
 export function ProfileCard({
@@ -28,10 +28,10 @@ export function ProfileCard({
   twitterUrl = "https://twitter.com/bhomikchauhan",
   threadsUrl = "https://threads.net/@bhomikchauhan",
 }: ProfileCardProps) {
-  const [expProgress, setExpProgress] = useState(0)
-  const [animatedLikes, setAnimatedLikes] = useState(0)
-  const [animatedPosts, setAnimatedPosts] = useState(0)
-  const [animatedViews, setAnimatedViews] = useState(0)
+  const [expProgress, setExpProgress] = useState(0);
+  const [animatedLikes, setAnimatedLikes] = useState(0);
+  const [animatedPosts, setAnimatedPosts] = useState(0);
+  const [animatedViews, setAnimatedViews] = useState(0);
 
   // Animate experience bar
   useEffect(() => {
@@ -39,55 +39,55 @@ export function ProfileCard({
       const interval = setInterval(() => {
         setExpProgress((prev) => {
           if (prev >= 65) {
-            clearInterval(interval)
-            return 65
+            clearInterval(interval);
+            return 65;
           }
-          return prev + 1
-        })
-      }, 20)
-      return () => clearInterval(interval)
-    }, 300)
-    return () => clearTimeout(timer)
-  }, [])
+          return prev + 1;
+        });
+      }, 20);
+      return () => clearInterval(interval);
+    }, 300);
+    return () => clearTimeout(timer);
+  }, []);
 
   // Animate counters
   useEffect(() => {
-    const duration = 2000
-    const steps = 60
-    const stepDuration = duration / steps
+    const duration = 2000;
+    const steps = 60;
+    const stepDuration = duration / steps;
 
-    const likesIncrement = likes / steps
-    const postsIncrement = posts / steps
-    const viewsIncrement = views / steps
+    const likesIncrement = likes / steps;
+    const postsIncrement = posts / steps;
+    const viewsIncrement = views / steps;
 
-    let currentStep = 0
+    let currentStep = 0;
 
     const timer = setTimeout(() => {
       const interval = setInterval(() => {
-        currentStep++
-        setAnimatedLikes(Math.min(Math.floor(likesIncrement * currentStep), likes))
-        setAnimatedPosts(Math.min(Math.floor(postsIncrement * currentStep), posts))
-        setAnimatedViews(Math.min(Math.floor(viewsIncrement * currentStep), views))
+        currentStep++;
+        setAnimatedLikes(Math.min(Math.floor(likesIncrement * currentStep), likes));
+        setAnimatedPosts(Math.min(Math.floor(postsIncrement * currentStep), posts));
+        setAnimatedViews(Math.min(Math.floor(viewsIncrement * currentStep), views));
 
         if (currentStep >= steps) {
-          clearInterval(interval)
+          clearInterval(interval);
         }
-      }, stepDuration)
-      return () => clearInterval(interval)
-    }, 500)
+      }, stepDuration);
+      return () => clearInterval(interval);
+    }, 500);
 
-    return () => clearTimeout(timer)
-  }, [likes, posts, views])
+    return () => clearTimeout(timer);
+  }, [likes, posts, views]);
 
   const formatNumber = (num: number) => {
     if (num >= 1000000) {
-      return `${(num / 1000000).toFixed(1)}M`
+      return `${(num / 1000000).toFixed(1)}M`;
     }
     if (num >= 1000) {
-      return `${(num / 1000).toFixed(1)}K`
+      return `${(num / 1000).toFixed(1)}K`;
     }
-    return num.toString()
-  }
+    return num.toString();
+  };
 
   return (
     <div className="w-full max-w-sm mx-auto">
@@ -106,7 +106,11 @@ export function ProfileCard({
           {/* Avatar */}
           <div className="relative w-24 h-24 mb-4">
             <div className="w-full h-full rounded-full border-4 border-card overflow-hidden bg-card shadow-lg">
-              <img src={avatarUrl || "/placeholder.svg"} alt={name} className="w-full h-full object-cover" />
+              <img
+                src={avatarUrl || "/placeholder.svg"}
+                alt={name}
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
 
@@ -124,21 +128,29 @@ export function ProfileCard({
           </div>
 
           {/* Name and title */}
-          <h2 className="text-2xl font-semibold text-card-foreground mb-2 tracking-tight">{name}</h2>
+          <h2 className="text-2xl font-semibold text-card-foreground mb-2 tracking-tight">
+            {name}
+          </h2>
           <p className="text-muted-foreground text-sm leading-relaxed mb-6 font-light">{title}</p>
 
           {/* Stats */}
           <div className="grid grid-cols-3 gap-4 mb-6 py-4 border-t border-b border-border">
             <div className="text-center">
-              <div className="text-2xl font-semibold text-card-foreground mb-1">{formatNumber(animatedLikes)}</div>
+              <div className="text-2xl font-semibold text-card-foreground mb-1">
+                {formatNumber(animatedLikes)}
+              </div>
               <div className="text-xs text-muted-foreground font-light">Likes</div>
             </div>
             <div className="text-center border-l border-r border-border">
-              <div className="text-2xl font-semibold text-card-foreground mb-1">{animatedPosts}</div>
+              <div className="text-2xl font-semibold text-card-foreground mb-1">
+                {animatedPosts}
+              </div>
               <div className="text-xs text-muted-foreground font-light">Posts</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-semibold text-card-foreground mb-1">{formatNumber(animatedViews)}</div>
+              <div className="text-2xl font-semibold text-card-foreground mb-1">
+                {formatNumber(animatedViews)}
+              </div>
               <div className="text-xs text-muted-foreground font-light">Views</div>
             </div>
           </div>
@@ -188,5 +200,5 @@ export function ProfileCard({
         </div>
       </div>
     </div>
-  )
+  );
 }

@@ -19,12 +19,11 @@ const cardVariants = cva(
     defaultVariants: {
       variant: "default",
     },
-  }
+  },
 );
 
 export interface ServiceCardProps
-  extends React.HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof cardVariants> {
+  extends React.HTMLAttributes<HTMLDivElement>, VariantProps<typeof cardVariants> {
   title: string;
   imgSrc?: string;
   imgAlt?: string;
@@ -33,7 +32,6 @@ export interface ServiceCardProps
 
 const ServiceCard = React.forwardRef<HTMLDivElement, ServiceCardProps>(
   ({ className, variant, title, imgSrc, imgAlt, onClick, ...props }, ref) => {
-    
     const cardAnimation = {
       hover: {
         scale: 1.02,
@@ -49,13 +47,18 @@ const ServiceCard = React.forwardRef<HTMLDivElement, ServiceCardProps>(
         transition: { duration: 0.4, ease: "easeInOut" },
       },
     };
-    
+
     const arrowAnimation = {
-        hover: {
-            x: 5,
-            transition: { duration: 0.3, ease: "easeInOut", repeat: Infinity, repeatType: "reverse" as const },
-        }
-    }
+      hover: {
+        x: 5,
+        transition: {
+          duration: 0.3,
+          ease: "easeInOut",
+          repeat: Infinity,
+          repeatType: "reverse" as const,
+        },
+      },
+    };
 
     return (
       <motion.div
@@ -68,16 +71,14 @@ const ServiceCard = React.forwardRef<HTMLDivElement, ServiceCardProps>(
       >
         <div className="relative z-10 flex flex-col h-full">
           <h3 className="text-xl font-bold tracking-tight">{title}</h3>
-          <div
-            className="mt-6 flex items-center text-sm font-semibold text-primary group-hover:underline"
-          >
+          <div className="mt-6 flex items-center text-sm font-semibold text-primary group-hover:underline">
             LEARN MORE
             <motion.div variants={arrowAnimation}>
-                <ArrowRight className="ml-2 h-4 w-4" />
+              <ArrowRight className="ml-2 h-4 w-4" />
             </motion.div>
           </div>
         </div>
-        
+
         {imgSrc && (
           <motion.img
             src={imgSrc}
@@ -88,7 +89,7 @@ const ServiceCard = React.forwardRef<HTMLDivElement, ServiceCardProps>(
         )}
       </motion.div>
     );
-  }
+  },
 );
 ServiceCard.displayName = "ServiceCard";
 

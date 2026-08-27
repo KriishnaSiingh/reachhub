@@ -45,8 +45,7 @@ export function RadialMenu({ items }: Props) {
       <AnimatePresence>
         {open &&
           items.map((item, i) => {
-            const angle =
-              startAngle + (i / (total - 1)) * spreadAngle;
+            const angle = startAngle + (i / (total - 1)) * spreadAngle;
             const rad = (angle * Math.PI) / 180;
             const x = Math.cos(rad) * radius;
             const y = Math.sin(rad) * radius;

@@ -7,15 +7,17 @@ export const Route = createFileRoute("/blog/$slug")({
   loader: ({ params }) => {
     const post = posts.find((p) => p.slug === params.slug);
     if (!post) throw notFound();
-    const related = posts.filter((p) => p.slug !== post.slug && p.category === post.category).slice(0, 2);
+    const related = posts
+      .filter((p) => p.slug !== post.slug && p.category === post.category)
+      .slice(0, 2);
     return { post, related };
   },
   head: ({ loaderData }) => {
     const p = loaderData?.post;
-    if (!p) return { meta: [{ title: "Article — Megatron" }] };
+    if (!p) return { meta: [{ title: "Article — Reach Hub" }] };
     return {
       meta: [
-        { title: `${p.title} — Megatron Group` },
+        { title: `${p.title} — Reach Hub` },
         { name: "description", content: p.excerpt },
         { property: "og:title", content: p.title },
         { property: "og:description", content: p.excerpt },
@@ -26,23 +28,29 @@ export const Route = createFileRoute("/blog/$slug")({
         { property: "article:author", content: p.author },
       ],
       links: [{ rel: "canonical", href: `/blog/${p.slug}` }],
-      scripts: [{
-        type: "application/ld+json",
-        children: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Article",
-          headline: p.title,
-          description: p.excerpt,
-          author: { "@type": "Person", name: p.author },
-          datePublished: p.date,
-          image: p.cover,
-          publisher: { "@type": "Organization", name: "Megatron Group" },
-        }),
-      }],
+      scripts: [
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Article",
+            headline: p.title,
+            description: p.excerpt,
+            author: { "@type": "Person", name: p.author },
+            datePublished: p.date,
+            image: p.cover,
+            publisher: { "@type": "Organization", name: "Reach Hub" },
+          }),
+        },
+      ],
     };
   },
   component: BlogPost,
-  notFoundComponent: () => <Section><p>Article not found.</p></Section>,
+  notFoundComponent: () => (
+    <Section>
+      <p>Article not found.</p>
+    </Section>
+  ),
 });
 
 function BlogPost() {
@@ -50,16 +58,29 @@ function BlogPost() {
   return (
     <>
       <Section className="!pt-12 !pb-0 max-w-4xl">
-        <Link to="/blog" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary">
+        <Link
+          to="/blog"
+          className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-primary"
+        >
           <ArrowLeft className="h-4 w-4" /> All articles
         </Link>
         <div className="mt-8">
-          <Eyebrow>{p.category} · {p.readingTime}</Eyebrow>
-          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl lg:text-6xl">{p.title}</h1>
+          <Eyebrow>
+            {p.category} · {p.readingTime}
+          </Eyebrow>
+          <h1 className="mt-4 font-display text-4xl font-semibold tracking-tight md:text-5xl lg:text-6xl">
+            {p.title}
+          </h1>
           <div className="mt-6 flex items-center gap-3 text-sm text-muted-foreground">
             <span className="font-semibold text-foreground">{p.author}</span>
             <span>·</span>
-            <time dateTime={p.date}>{new Date(p.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}</time>
+            <time dateTime={p.date}>
+              {new Date(p.date).toLocaleDateString("en-US", {
+                month: "long",
+                day: "numeric",
+                year: "numeric",
+              })}
+            </time>
           </div>
         </div>
         <div className="mt-10 overflow-hidden rounded-3xl border border-border">
@@ -70,11 +91,22 @@ function BlogPost() {
       <Section className="!pt-12 max-w-4xl">
         <article className="prose-lg space-y-6">
           <p className="text-xl leading-relaxed text-foreground/90">{p.excerpt}</p>
-          {p.body.map((para: string, i: number) => (
-            <p key={i} className="text-base leading-relaxed text-foreground/85 md:text-lg">
-              {para}
-            </p>
-          ))}
+          {p.body.map((para: string, i: number) => {
+            const parts = para.split(/(\*\*.*?\*\*)/g);
+            return (
+              <p key={i} className="text-base leading-relaxed text-foreground/85 md:text-lg">
+                {parts.map((part, index) =>
+                  part.startsWith("**") && part.endsWith("**") ? (
+                    <strong key={index} className="font-semibold text-foreground">
+                      {part.slice(2, -2)}
+                    </strong>
+                  ) : (
+                    <span key={index}>{part}</span>
+                  ),
+                )}
+              </p>
+            );
+          })}
         </article>
 
         <div className="mt-14 flex items-center justify-between border-y border-border py-5">
@@ -82,8 +114,20 @@ function BlogPost() {
             <Share2 className="h-4 w-4" /> Share this article
           </div>
           <div className="flex items-center gap-2">
-            <a href="#" aria-label="Twitter" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border hover:text-primary"><Twitter className="h-4 w-4" /></a>
-            <a href="#" aria-label="LinkedIn" className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border hover:text-primary"><Linkedin className="h-4 w-4" /></a>
+            <a
+              href="#"
+              aria-label="Twitter"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border hover:text-primary"
+            >
+              <Twitter className="h-4 w-4" />
+            </a>
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border hover:text-primary"
+            >
+              <Linkedin className="h-4 w-4" />
+            </a>
           </div>
         </div>
 
@@ -92,9 +136,18 @@ function BlogPost() {
             <Eyebrow>Related</Eyebrow>
             <div className="mt-6 grid gap-4 md:grid-cols-2">
               {related.map((r: typeof p) => (
-                <Link key={r.slug} to="/blog/$slug" params={{ slug: r.slug }} className="group rounded-2xl border border-border bg-surface p-5 hover:border-primary/40">
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-primary">{r.category}</div>
-                  <h3 className="mt-2 font-display text-lg font-semibold group-hover:text-primary">{r.title}</h3>
+                <Link
+                  key={r.slug}
+                  to="/blog/$slug"
+                  params={{ slug: r.slug }}
+                  className="group rounded-2xl border border-border bg-surface p-5 hover:border-primary/40"
+                >
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-primary">
+                    {r.category}
+                  </div>
+                  <h3 className="mt-2 font-display text-lg font-semibold group-hover:text-primary">
+                    {r.title}
+                  </h3>
                 </Link>
               ))}
             </div>

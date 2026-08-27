@@ -7,9 +7,13 @@ import { SITE } from "@/lib/site";
 export const Route = createFileRoute("/payment")({
   head: () => ({
     meta: [
-      { title: "Payment information — Megatron Group" },
-      { name: "description", content: "Manual payment instructions for active Megatron Group clients — bank transfer, UPI, and milestone breakdown." },
-      { property: "og:title", content: "Payment — Megatron Group" },
+      { title: "Payment information — Reach Hub" },
+      {
+        name: "description",
+        content:
+          "Manual payment instructions for active Reach Hub clients — bank transfer, UPI, and milestone breakdown.",
+      },
+      { property: "og:title", content: "Payment — Reach Hub" },
       { property: "og:description", content: "Bank and UPI details for active clients." },
       { property: "og:url", content: "/payment" },
       { name: "robots", content: "noindex" },
@@ -20,12 +24,12 @@ export const Route = createFileRoute("/payment")({
 });
 
 const bank = {
-  beneficiary: "Megatron Group Pvt. Ltd.",
+  beneficiary: "Reach Hub",
   account: "1234 5678 9012 3456",
   ifsc: "HDFC0000123",
   bank: "HDFC Bank, Connaught Place, New Delhi",
   swift: "HDFCINBB",
-  upi: "megatron@hdfcbank",
+  upi: "reachhub@hdfcbank",
 };
 
 const milestones = [
@@ -44,7 +48,11 @@ function Row({ label, value }: { label: string; value: string }) {
         <div className="mt-0.5 font-mono text-sm">{value}</div>
       </div>
       <button
-        onClick={() => { navigator.clipboard.writeText(value); setCopied(true); setTimeout(() => setCopied(false), 1500); }}
+        onClick={() => {
+          navigator.clipboard.writeText(value);
+          setCopied(true);
+          setTimeout(() => setCopied(false), 1500);
+        }}
         className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-border text-foreground/70 hover:text-primary"
         aria-label={`Copy ${label}`}
       >
@@ -65,7 +73,8 @@ function Payment() {
             Bank transfer, UPI, or <span className="text-gradient-mint">milestone invoicing.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-muted-foreground">
-            We don't use payment gateways for project work — all payments go directly via bank transfer or UPI against an issued invoice. Below are the details you'll need.
+            We don't use payment gateways for project work — all payments go directly via bank
+            transfer or UPI against an issued invoice. Below are the details you'll need.
           </p>
         </div>
       </section>
@@ -96,7 +105,9 @@ function Payment() {
                 }}
               />
               <div className="mt-5 font-mono text-sm">{bank.upi}</div>
-              <p className="mt-2 text-xs text-muted-foreground">Scan with any UPI app · GPay, PhonePe, Paytm</p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Scan with any UPI app · GPay, PhonePe, Paytm
+              </p>
             </div>
           </div>
         </div>
@@ -106,7 +117,11 @@ function Payment() {
             <Eyebrow>Standard milestone schedule</Eyebrow>
             <table className="mt-6 w-full text-sm">
               <thead className="text-left text-xs uppercase tracking-wider text-muted-foreground">
-                <tr><th className="pb-3">Milestone</th><th className="pb-3">Share</th><th className="pb-3">Invoiced</th></tr>
+                <tr>
+                  <th className="pb-3">Milestone</th>
+                  <th className="pb-3">Share</th>
+                  <th className="pb-3">Invoiced</th>
+                </tr>
               </thead>
               <tbody className="divide-y divide-border/60">
                 {milestones.map((m) => (
@@ -118,15 +133,21 @@ function Payment() {
                 ))}
               </tbody>
             </table>
-            <p className="mt-5 text-xs text-muted-foreground">Schedule can be adjusted per project. Defined in each Statement of Work.</p>
+            <p className="mt-5 text-xs text-muted-foreground">
+              Schedule can be adjusted per project. Defined in each Statement of Work.
+            </p>
           </div>
 
           <div className="rounded-3xl border border-primary/30 bg-surface p-8">
             <Eyebrow>Need a formal invoice or PO?</Eyebrow>
             <p className="mt-3 text-sm text-muted-foreground">
-              We issue GST invoices for all India clients and tax-compliant invoices for international clients. Request one and we'll send it within a working day.
+              We issue GST invoices for all India clients and tax-compliant invoices for
+              international clients. Request one and we'll send it within a working day.
             </p>
-            <Link to="/contact" className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-mint px-5 py-2.5 text-sm font-semibold text-primary-foreground">
+            <Link
+              to="/contact"
+              className="mt-6 inline-flex items-center gap-2 rounded-full bg-gradient-mint px-5 py-2.5 text-sm font-semibold text-primary-foreground"
+            >
               <FileText className="h-4 w-4" /> Request invoice
             </Link>
           </div>

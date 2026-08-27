@@ -118,7 +118,6 @@ export function MobileMenu({ items }: Props) {
             exit="exit"
             className="absolute right-0 top-14 z-50 w-64 overflow-hidden rounded-2xl border border-border/20 bg-white shadow-2xl"
           >
-
             {/* Nav Items */}
             <ul className="p-2">
               {items.map((item) => (

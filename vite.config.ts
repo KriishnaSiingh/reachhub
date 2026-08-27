@@ -5,15 +5,10 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  plugins: [
-    tailwindcss(),
-    tsconfigPaths(),
-    TanStackRouterVite(),
-    react(),
-  ],
+  plugins: [tailwindcss(), tsconfigPaths(), TanStackRouterVite(), react()],
   server: {
     host: true,
     port: 8080,
-    allowedHosts: true,
+    allowedHosts: ["junita-crumbly-abysmally.ngrok-free.dev"],
   },
 });
